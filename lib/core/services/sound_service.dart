@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:get/get.dart';
 
@@ -126,8 +127,12 @@ class DeviceSoundBackend implements SoundBackend {
   final Map<String, Map<String, String>?> _voices = {};
   Object? _allVoices;
 
+  /// Uygulama arka plana geçince okuma susar.
+  AppLifecycleListener? _lifecycle;
+
   @override
   Future<void> prepare() async {
+    _lifecycle ??= AppLifecycleListener(onHide: _tts.stop);
     // Çalan müziği kesme; iPhone sessizdeyse sessiz kal.
     await AudioPlayer.global.setAudioContext(AudioContext(
       android: const AudioContextAndroid(

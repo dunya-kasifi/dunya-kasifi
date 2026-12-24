@@ -357,7 +357,10 @@ class _RegionToggle extends StatelessWidget {
       padding: WidgetStateProperty.all(
           const EdgeInsets.symmetric(horizontal: 10, vertical: 8)),
     );
-    final label = Text(text, maxLines: 1, overflow: TextOverflow.ellipsis);
+    final label = FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(text, maxLines: 1),
+    );
     final selected = value == region;
     return Semantics(
       selected: selected,

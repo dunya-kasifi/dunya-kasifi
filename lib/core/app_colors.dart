@@ -25,8 +25,6 @@ class AppColors {
   static const Color backgroundColor = Colors.white;
   static const Color surfaceTint = Color(0xFFEFF7FD);
 
-  /// Durak resimlerinin zemin rengi.
-  static const Color cream = Color(0xFFFDF0C4);
   static const Color textColor =
       Color(0xFF212121); // Koyu gri - Okunabilir metin
   static const Color mutedText = Color(0xFF52606D);

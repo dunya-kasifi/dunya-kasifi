@@ -193,7 +193,7 @@ class _WelcomeStep extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
         builder: (context, constraints) {
           final animationSize =
-              min(constraints.maxHeight * 0.5, constraints.maxWidth * 0.8)
+              min(constraints.maxHeight * 0.45, constraints.maxWidth * 0.7)
                   .clamp(110, 380)
                   .toDouble();
           return SingleChildScrollView(
@@ -206,15 +206,20 @@ class _WelcomeStep extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Lottie.asset(
-                    'assets/animations/rocket.json',
-                    width: animationSize,
-                    height: animationSize,
-                    animate: !context.reduceMotion,
-                    errorBuilder: (_, __, ___) => Icon(
-                      Icons.rocket_launch_rounded,
-                      size: animationSize * 0.6,
-                      color: Colors.white,
+                  Container(
+                    decoration: const BoxDecoration(
+                        color: AppColors.sea, shape: BoxShape.circle),
+                    padding: EdgeInsets.all(animationSize * 0.06),
+                    child: Lottie.asset(
+                      'assets/animations/rocket.json',
+                      width: animationSize,
+                      height: animationSize,
+                      animate: !context.reduceMotion,
+                      errorBuilder: (_, __, ___) => Icon(
+                        Icons.rocket_launch_rounded,
+                        size: animationSize * 0.6,
+                        color: AppColors.navy,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),

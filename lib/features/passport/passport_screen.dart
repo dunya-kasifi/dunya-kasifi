@@ -312,7 +312,13 @@ class _Stamp extends StatelessWidget {
                 ),
                 child: ClipOval(
                   child: earned
-                      ? AppImage(stop.imagePath, width: 94, height: 94)
+                      // Resmin altındaki yazı dışarıda kalsın, yalnızca sahne görünsün.
+                      ? Transform.scale(
+                          scale: 1.22,
+                          alignment: Alignment.topCenter,
+                          child:
+                              AppImage(stop.imagePath, width: 94, height: 94),
+                        )
                       : const Icon(Icons.approval_rounded,
                           size: 42, color: Color(0xFF7B8794)),
                 ),

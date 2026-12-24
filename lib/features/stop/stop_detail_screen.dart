@@ -1,3 +1,5 @@
+import 'dart:math' show min;
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -59,41 +61,46 @@ class StopDetailScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => PopScope(
-        onPopInvokedWithResult: (_, __) => SoundService.to.stopSpeaking(),
-        child: Scaffold(
-          appBar: AppBar(title: Text('${stop.city} ${stop.flagEmoji}')),
-          body: SingleChildScrollView(
-            child: Column(
-              children: [
-                Container(
-                  width: double.infinity,
-                  // Resimlerin zemini krem olduğundan kenarlar kaynaşır.
-                  color: AppColors.cream,
-                  alignment: Alignment.center,
-                  child: AppImage(
-                    stop.imagePath,
-                    height: (MediaQuery.sizeOf(context).height * 0.4)
-                        .clamp(150, 380)
-                        .toDouble(),
-                    fit: BoxFit.contain,
-                    label: '${stop.city}, ${stop.country} resmi',
-                  ),
-                ),
-                SafeArea(
-                  top: false,
-                  child: CenteredBody(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-                      child: _content(context),
+  Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final imageSize =
+        min(size.width - 32, size.height * 0.42).clamp(150, 420).toDouble();
+    return PopScope(
+      onPopInvokedWithResult: (_, __) => SoundService.to.stopSpeaking(),
+      child: Scaffold(
+        appBar: AppBar(title: Text('${stop.city} ${stop.flagEmoji}')),
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                child: Center(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(28),
+                    child: AppImage(
+                      stop.imagePath,
+                      width: imageSize,
+                      height: imageSize,
+                      label: '${stop.city}, ${stop.country} resmi',
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+              SafeArea(
+                top: false,
+                child: CenteredBody(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+                    child: _content(context),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
-      );
+      ),
+    );
+  }
 
   Widget _content(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

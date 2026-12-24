@@ -36,16 +36,18 @@ WorldMap parseWorldMap(String source) {
     if (country is! Map || country['rings'] is! List) continue;
     final id = '${country['id']}';
     for (final ring in country['rings'] as List) {
-      final points = _readRing(ring);
-      if (points == null) continue;
-      final box = _Box.of(points);
-      if (id == turkiyeCountryId || box.width * box.height > 0.04) {
-        dunya.add(LandShape(id, _toLatLng(_simplify(points, 0.05))));
-      }
-      if (box.touchesTurkiyeView) {
-        // Türkiye'nin sınırları tam ayrıntısıyla kalır.
-        final tolerance = id == turkiyeCountryId ? 0.0 : 0.012;
-        turkiye.add(LandShape(id, _toLatLng(_simplify(points, tolerance))));
+      final whole = _readRing(ring);
+      if (whole == null) continue;
+      for (final points in _splitAtDateLine(whole)) {
+        final box = _Box.of(points);
+        if (id == turkiyeCountryId || box.width * box.height > 0.04) {
+          dunya.add(LandShape(id, _toLatLng(_simplify(points, 0.05))));
+        }
+        if (box.touchesTurkiyeView) {
+          // Türkiye'nin sınırları tam ayrıntısıyla kalır.
+          final tolerance = id == turkiyeCountryId ? 0.0 : 0.012;
+          turkiye.add(LandShape(id, _toLatLng(_simplify(points, tolerance))));
+        }
       }
     }
   }
@@ -64,6 +66,47 @@ List<_P>? _readRing(Object? ring) {
     points.add(_P(lng.toDouble(), lat.toDouble()));
   }
   return points;
+}
+
+/// 180. meridyeni aşan ülkeler (ör. Rusya) haritanın bir ucundan öbürüne çizgi
+/// çekmesin diye iki yakaya bölünür.
+List<List<_P>> _splitAtDateLine(List<_P> ring) {
+  var shift = 0.0;
+  var crosses = false;
+  final unwrapped = [ring.first];
+  for (var i = 1; i < ring.length; i++) {
+    final step = ring[i].x - ring[i - 1].x;
+    if (step.abs() > 180) {
+      shift += step > 0 ? -360 : 360;
+      crosses = true;
+    }
+    unwrapped.add(_P(ring[i].x + shift, ring[i].y));
+  }
+  if (!crosses) return [ring];
+  return [
+    for (final offset in [-360.0, 0.0, 360.0])
+      _clip(
+        _clip([for (final p in unwrapped) _P(p.x + offset, p.y)], -180, 1),
+        180,
+        -1,
+      ),
+  ].where((part) => part.length >= 3).toList();
+}
+
+/// Halkanın dikey [edge] çizgisinin [side] yönünde (1 doğu, -1 batı) kalan
+/// kısmı (Sutherland–Hodgman).
+List<_P> _clip(List<_P> ring, double edge, int side) {
+  bool inside(_P p) => (p.x - edge) * side >= 0;
+  final result = <_P>[];
+  for (var i = 0; i < ring.length; i++) {
+    final a = ring[i], b = ring[(i + 1) % ring.length];
+    if (inside(a)) result.add(a);
+    if (inside(a) != inside(b)) {
+      final t = (edge - a.x) / (b.x - a.x);
+      result.add(_P(edge, a.y + (b.y - a.y) * t));
+    }
+  }
+  return result;
 }
 
 List<LatLng> _toLatLng(List<_P> points) =>
