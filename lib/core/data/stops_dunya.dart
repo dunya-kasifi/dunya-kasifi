@@ -199,7 +199,7 @@ const List<ExplorerStop> dunyaStops = [
     funFacts: [
       'Dünyanın en küçük ülkesi Vatikan, Roma şehrinin içindedir.',
       "Trevi Çeşmesi'nden toplanan paralar yardım için kullanılır.",
-      'Roma\'nın eski adlarından biri "Ebedî Şehir"dir.',
+      'Roma\'ya "Ebedî Şehir" de denir.',
       'İtalya haritada bir çizmeye benzer.',
     ],
     phrases: [

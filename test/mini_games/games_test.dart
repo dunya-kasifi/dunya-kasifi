@@ -226,10 +226,14 @@ void main() {
         await tester.pump(const Duration(milliseconds: 1200));
       }
       await tester.pump(const Duration(seconds: 2));
+      final firstCard = tester.getRect(card(0));
       for (final pair in places.values) {
         for (final i in pair) {
           await tester.tap(card(i), warnIfMissed: false);
           await _settle(tester);
+        }
+        if (!_shows('Bitir')) {
+          expect(tester.getRect(card(0)), firstCard, reason: 'kartlar kaymaz');
         }
       }
       await _tapText(tester, 'Bitir');

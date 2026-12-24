@@ -114,6 +114,9 @@ class FeedbackPanel extends StatelessWidget {
   final String? actionLabel;
   final VoidCallback? onAction;
 
+  /// Verilirse yazı alanı hep bu yükseklikte kalır; ekran zıplamaz.
+  final double? textHeight;
+
   const FeedbackPanel({
     super.key,
     required this.kind,
@@ -121,6 +124,7 @@ class FeedbackPanel extends StatelessWidget {
     this.title,
     this.actionLabel,
     this.onAction,
+    this.textHeight,
   });
 
   @override
@@ -149,7 +153,10 @@ class FeedbackPanel extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: maxHeight),
+            constraints: BoxConstraints(
+              minHeight: textHeight ?? 0,
+              maxHeight: textHeight ?? maxHeight,
+            ),
             child: SingleChildScrollView(
               child: Semantics(
                 liveRegion: true,

@@ -96,17 +96,17 @@ class _PlaneTrack extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ExcludeSemantics(
-      child: Container(
-        height: 56,
-        margin: const EdgeInsets.symmetric(horizontal: 16),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [Color(0xFF81D4FA), Color(0xFFE1F5FE)],
+      child: MediaQuery.withNoTextScaling(
+        child: Container(
+          height: 56,
+          margin: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [Color(0xFF81D4FA), Color(0xFFE1F5FE)],
+            ),
+            borderRadius: BorderRadius.circular(28),
           ),
-          borderRadius: BorderRadius.circular(28),
-        ),
-        child: MediaQuery.withNoTextScaling(
           child: Stack(
             children: [
               const Align(

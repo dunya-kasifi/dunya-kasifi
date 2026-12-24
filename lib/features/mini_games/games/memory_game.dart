@@ -142,6 +142,8 @@ class _MemoryBodyState extends State<_MemoryBody> {
           message: found?.description ?? 'Eş kartları bul!',
           actionLabel: done ? 'Bitir' : null,
           onAction: _finish,
+          // Kartlar oyun sırasında yer değiştirmesin.
+          textHeight: MediaQuery.textScalerOf(context).scale(92),
         ),
       ],
     );
