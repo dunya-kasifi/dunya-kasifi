@@ -207,8 +207,7 @@ class RegionMapState extends State<RegionMap> with TickerProviderStateMixin {
                 : AppColors.land[
                     shape.countryId.hashCode.abs() % AppColors.land.length],
             borderColor: Colors.white,
-            borderStrokeWidth:
-                shape.countryId == turkiyeCountryId ? 2 : 1,
+            borderStrokeWidth: shape.countryId == turkiyeCountryId ? 2 : 1,
           ),
       ],
     );
@@ -237,6 +236,9 @@ class RegionMapState extends State<RegionMap> with TickerProviderStateMixin {
   Widget _buildMap(double width) => FlutterMap(
         mapController: _map,
         options: MapOptions(
+          // Ekran ölçülene kadar kullanılan, sınırların içindeki başlangıç.
+          initialCenter: _turkiyeBounds.center,
+          initialZoom: _minZoom(width),
           initialCameraFit: _regionFit,
           minZoom: _minZoom(width),
           maxZoom: _maxZoom,
@@ -452,8 +454,8 @@ class _MapButtons extends StatelessWidget {
             IconButton(
               onPressed: onShowAll,
               tooltip: 'Bütün haritayı göster',
-              icon: const Icon(Icons.zoom_out_map_rounded,
-                  color: AppColors.navy),
+              icon:
+                  const Icon(Icons.zoom_out_map_rounded, color: AppColors.navy),
             ),
           ],
         ),

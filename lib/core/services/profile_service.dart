@@ -179,7 +179,6 @@ class ProfileService extends GetxService {
 
   Future<void> completeOnboarding() {
     onboardingDone.value = true;
-    onboardingStep.value = 0;
     return save();
   }
 }

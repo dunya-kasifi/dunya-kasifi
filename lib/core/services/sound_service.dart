@@ -81,8 +81,7 @@ class SoundService extends GetxService {
     await _quietly(() async => _backend?.speak(text, languageCode));
   }
 
-  Future<void> stopSpeaking() =>
-      _quietly(() async => _backend?.stopSpeaking());
+  Future<void> stopSpeaking() => _quietly(() async => _backend?.stopSpeaking());
 
   static Future<void> _quietly(Future<void>? Function() action) async {
     try {
@@ -97,8 +96,7 @@ class SoundService extends GetxService {
 /// Tam eşleşme (`en-GB`) yoksa aynı dilin başka bir sesi kabul edilir.
 Map<String, String>? pickOfflineVoice(Object? voices, String languageCode) {
   if (voices is! List) return null;
-  String normalise(Object? code) =>
-      '$code'.replaceAll('_', '-').toLowerCase();
+  String normalise(Object? code) => '$code'.replaceAll('_', '-').toLowerCase();
   final wanted = normalise(languageCode);
   final language = wanted.split('-').first;
   Map<String, String>? fallback;
