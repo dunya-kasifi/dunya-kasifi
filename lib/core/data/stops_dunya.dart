@@ -14,6 +14,7 @@ const List<ExplorerStop> dunyaStops = [
     tagline: 'Olimpiyatların şehrinde tarihe yolculuk yapalım!',
     imagePath: 'assets/images/cities/atina.jpeg',
     games: [
+      GameType.quiz,
       GameType.memory,
       GameType.flagMatch,
       GameType.weather,
@@ -282,6 +283,7 @@ const List<ExplorerStop> dunyaStops = [
     tagline: 'Rengârenk mozaiklerin şehrinde ejderhayı bulalım!',
     imagePath: 'assets/images/cities/barselona.jpeg',
     games: [
+      GameType.quiz,
       GameType.skyMath,
       GameType.memory,
       GameType.flagMatch,
@@ -415,6 +417,7 @@ const List<ExplorerStop> dunyaStops = [
     tagline: "Eyfel Kulesi'nin tepesinden el sallayalım!",
     imagePath: 'assets/images/cities/paris.jpeg',
     games: [
+      GameType.quiz,
       GameType.weather,
       GameType.wordBuilder,
       GameType.cloudPainting,
@@ -485,7 +488,7 @@ const List<ExplorerStop> dunyaStops = [
     ],
     quiz: [
       QuizQuestion(
-        question: 'Eyfel Kulesi neden yapılmıştır?',
+        question: 'Eyfel Kulesi neyden yapılmıştır?',
         options: [
           'Tahtadan',
           'Demirden',
@@ -680,6 +683,7 @@ const List<ExplorerStop> dunyaStops = [
     tagline: 'Piramitlerin sırrını çözmeye hazır mısın?',
     imagePath: 'assets/images/cities/kahire.jpeg',
     games: [
+      GameType.quiz,
       GameType.flagMatch,
       GameType.weather,
       GameType.wordBuilder,
@@ -946,6 +950,7 @@ const List<ExplorerStop> dunyaStops = [
     tagline: "Bembeyaz Tac Mahal'i gün doğarken izleyelim!",
     imagePath: 'assets/images/cities/agra.jpeg',
     games: [
+      GameType.quiz,
       GameType.memory,
       GameType.flagMatch,
       GameType.weather,
@@ -1213,6 +1218,7 @@ const List<ExplorerStop> dunyaStops = [
     tagline: 'Işıl ışıl caddelerden kiraz çiçekli parklara gidelim!',
     imagePath: 'assets/images/cities/tokyo.jpeg',
     games: [
+      GameType.quiz,
       GameType.skyMath,
       GameType.memory,
       GameType.flagMatch,
@@ -1346,6 +1352,7 @@ const List<ExplorerStop> dunyaStops = [
     tagline: 'Kangurular ülkesinde dalgalarla yarışalım!',
     imagePath: 'assets/images/cities/sidney.jpeg',
     games: [
+      GameType.quiz,
       GameType.weather,
       GameType.wordBuilder,
       GameType.cloudPainting,
@@ -1608,6 +1615,7 @@ const List<ExplorerStop> dunyaStops = [
     tagline: 'Samba ritmiyle dans etmeye var mısın?',
     imagePath: 'assets/images/cities/rio.jpeg',
     games: [
+      GameType.quiz,
       GameType.flagMatch,
       GameType.weather,
       GameType.wordBuilder,

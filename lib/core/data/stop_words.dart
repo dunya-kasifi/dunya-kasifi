@@ -69,7 +69,7 @@ const Map<String, List<WordClue>> stopWords = {
     ),
     WordClue(
       word: 'havlu',
-      emoji: '👕',
+      emoji: '🛁',
       clue: 'Banyodan çıkınca buna sarılırız',
     ),
     WordClue(
@@ -108,7 +108,7 @@ const Map<String, List<WordClue>> stopWords = {
     ),
     WordClue(
       word: 'ceviz',
-      emoji: '🍇',
+      emoji: '🌰',
       clue: 'Orcik tatlısının içindeki yemiş',
     ),
   ],
@@ -358,7 +358,7 @@ const Map<String, List<WordClue>> stopWords = {
     ),
     WordClue(
       word: 'yelken',
-      emoji: '🎭',
+      emoji: '⛵',
       clue: "Opera Binası'nın çatısı buna benzer",
     ),
     WordClue(
@@ -414,7 +414,7 @@ const Map<String, List<WordClue>> stopWords = {
     ),
     WordClue(
       word: 'dokuma',
-      emoji: '👒',
+      emoji: '🧶',
       clue: 'Renkli yünlerle yapılan el işi',
     ),
   ],

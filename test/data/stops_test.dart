@@ -28,8 +28,9 @@ void main() {
         expect(stop.funFacts, hasLength(4));
         expect(stop.phrases, hasLength(3));
         expect(stop.quiz, hasLength(5));
-        expect(stop.games, hasLength(3));
-        expect(stop.games.toSet(), hasLength(3));
+        expect(stop.games, contains(GameType.quiz));
+        expect(stop.games.length, inInclusiveRange(3, 4));
+        expect(stop.games.toSet(), hasLength(stop.games.length));
       });
 
       test('boş ya da kırpılmamış metin yok', () {
@@ -119,11 +120,12 @@ void main() {
     expect(points, hasLength(allStops.length));
   });
 
-  test('yedi oyun duraklara eşit dağılmış', () {
+  test('bilgi yarışması her durakta, diğer oyunlar eşit dağılmış', () {
     final counts = {for (final g in GameType.values) g: 0};
     for (final g in allStops.expand((s) => s.games)) {
       counts[g] = counts[g]! + 1;
     }
+    expect(counts.remove(GameType.quiz), allStops.length);
     for (final count in counts.values) {
       expect(count, inInclusiveRange(10, 11));
     }

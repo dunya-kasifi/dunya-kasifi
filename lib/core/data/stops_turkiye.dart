@@ -148,6 +148,7 @@ const List<ExplorerStop> turkiyeStops = [
     tagline: "Ege'nin incisinde flamingolara el sallayalım!",
     imagePath: 'assets/images/cities/izmir.jpeg',
     games: [
+      GameType.quiz,
       GameType.flagMatch,
       GameType.weather,
       GameType.wordBuilder,
@@ -412,6 +413,7 @@ const List<ExplorerStop> turkiyeStops = [
     tagline: "Bembeyaz Pamukkale'de yalınayak yürüyelim!",
     imagePath: 'assets/images/cities/denizli.jpeg',
     games: [
+      GameType.quiz,
       GameType.memory,
       GameType.flagMatch,
       GameType.weather,
@@ -511,7 +513,7 @@ const List<ExplorerStop> turkiyeStops = [
         explanation: 'Ayakkabılar yumuşak taşlara zarar verebilir.',
       ),
       QuizQuestion(
-        question: 'Leblebi neden yapılır?',
+        question: 'Leblebi neyden yapılır?',
         options: [
           'Nohuttan',
           'Pirinçten',
@@ -674,6 +676,7 @@ const List<ExplorerStop> turkiyeStops = [
     tagline: 'Göllerin ve kalelerin şehrinde maceraya hazır mısın?',
     imagePath: 'assets/images/cities/elazig.jpeg',
     games: [
+      GameType.quiz,
       GameType.skyMath,
       GameType.memory,
       GameType.flagMatch,
@@ -804,6 +807,7 @@ const List<ExplorerStop> turkiyeStops = [
     tagline: 'Peribacalarının üstünde balonla uçalım!',
     imagePath: 'assets/images/cities/kapadokya.jpeg',
     games: [
+      GameType.quiz,
       GameType.weather,
       GameType.wordBuilder,
       GameType.cloudPainting,
@@ -895,7 +899,7 @@ const List<ExplorerStop> turkiyeStops = [
         explanation: 'Sıcak hava, soğuk havadan daha hafiftir.',
       ),
       QuizQuestion(
-        question: "Avanos'ta çömlek neden yapılır?",
+        question: "Avanos'ta çömlek neyden yapılır?",
         options: [
           'Buzdan',
           'Kâğıttan',
@@ -1044,7 +1048,7 @@ const List<ExplorerStop> turkiyeStops = [
         explanation: 'Sıcak peynir kaşıkla uzar da uzar.',
       ),
       QuizQuestion(
-        question: 'Karadeniz neden yemyeşildir?',
+        question: 'Karadeniz Bölgesi neden yemyeşildir?',
         options: [
           'Çok yağmur aldığı için',
           'Yeşile boyandığı için',
@@ -1065,6 +1069,7 @@ const List<ExplorerStop> turkiyeStops = [
     tagline: 'Baklavanın ve mozaiklerin şehrinde lezzet avına çıkalım!',
     imagePath: 'assets/images/cities/gaziantep.jpeg',
     games: [
+      GameType.quiz,
       GameType.flagMatch,
       GameType.weather,
       GameType.wordBuilder,
@@ -1144,7 +1149,7 @@ const List<ExplorerStop> turkiyeStops = [
         explanation: 'Antep baklavası yeşil fıstığıyla ünlüdür.',
       ),
       QuizQuestion(
-        question: 'Mozaik neden yapılır?',
+        question: 'Mozaik neyden yapılır?',
         options: [
           'Küçük taşlardan',
           'Bulutlardan',

@@ -74,7 +74,7 @@ class ExplorerStop {
   /// `assets/images/cities/<id>.jpeg`
   final String imagePath;
 
-  /// Bu duraktaki oyunlar (2 ya da 3 adet, tekrarsız).
+  /// Bu duraktaki oyunlar (3 ya da 4 adet, tekrarsız).
   final List<GameType> games;
   final List<CultureCard> landmarks;
   final List<CultureCard> culture;
