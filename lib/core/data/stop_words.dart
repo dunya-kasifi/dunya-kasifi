@@ -125,7 +125,7 @@ const Map<String, List<WordClue>> stopWords = {
     ),
     WordClue(
       word: 'vadi',
-      emoji: '🍄',
+      emoji: '🏞️',
       clue: 'İki tepenin arasındaki çukur yer',
     ),
   ],
