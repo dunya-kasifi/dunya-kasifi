@@ -340,7 +340,6 @@ class MapScreen extends GetView<RouteController> {
                           'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                       userAgentPackageName: 'com.dunyakasifi.app',
                       tileProvider: NetworkTileProvider(),
-                      backgroundColor: Colors.transparent,
                     ),
                     PolylineLayer(
                       polylines: [

@@ -1,5 +1,5 @@
 name: dunya_kasifi
-description: "Artırılmış gerçeklik temelli eğitici çocuk uygulaması"
+description: "Türkiye ve dünyayı keşfettiren eğitici çocuk oyunu"
 
 publish_to: "none"
 
@@ -14,23 +14,18 @@ dependencies:
     sdk: flutter
 
   cupertino_icons: ^1.0.8
-  arkit_plugin: ^1.1.2
-  google_fonts: ^6.1.0
-  go_router: ^13.2.0
   lottie: ^3.1.0
-  flutter_svg: ^2.0.10+1
   shared_preferences: ^2.2.2
   flutter_animate: ^4.5.0
   audioplayers: ^6.0.0
-  camera: ^0.10.5+9
-  sensors_plus: ^4.0.2
-  flutter_compass: ^0.8.0
-  flutter_map: ^6.1.0
-  geolocator: ^11.0.0
+  flutter_map: ^7.0.2
   get: ^4.6.6
   confetti: ^0.8.0
 
   latlong2: ^0.9.0
+  flutter_tts: ^4.2.5
+  package_info_plus: ^10.2.2
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
@@ -50,7 +45,6 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/images/
     - assets/animations/
     - assets/icons/
     - assets/sounds/
@@ -58,6 +52,8 @@ flutter:
     - assets/images/vehicles/
     - assets/images/game_icons/
     - assets/images/cities/
+    - assets/images/badges/
+    - assets/data/
 
   fonts:
     - family: Quicksand
