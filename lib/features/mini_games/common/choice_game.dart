@@ -149,16 +149,11 @@ class _ChoiceGameBodyState extends State<ChoiceGameBody> {
                         children: [
                           question.prompt,
                           if (question.spokenText != null)
-                            IconButton(
-                              tooltip: 'Soruyu sesli oku',
-                              constraints: const BoxConstraints(
-                                minWidth: 48,
-                                minHeight: 48,
-                              ),
-                              color: deep(widget.accent),
-                              onPressed: () => speakText(question.spokenText!),
-                              icon: const Icon(Icons.volume_up_rounded),
-                            ),
+                            ReadAloudButton(
+                                key: ValueKey(question.spokenText),
+                                tooltip: 'Soruyu sesli oku',
+                                text: question.spokenText!,
+                                color: deep(widget.accent)),
                           if (_wrong.isNotEmpty &&
                               !_solved &&
                               question.hint != null) ...[

@@ -146,14 +146,11 @@ class _WordBodyState extends State<_WordBody> {
                         ),
                       ),
                       PromptText(_clue.clue, size: 18),
-                      IconButton(
-                        tooltip: 'İpucunu sesli oku',
-                        constraints:
-                            const BoxConstraints(minWidth: 48, minHeight: 48),
-                        color: deep(WordBuilderGame._accent),
-                        onPressed: () => speakText(_clue.clue),
-                        icon: const Icon(Icons.volume_up_rounded),
-                      ),
+                      ReadAloudButton(
+                          key: ValueKey(_clue.clue),
+                          tooltip: 'İpucunu sesli oku',
+                          text: _clue.clue,
+                          color: deep(WordBuilderGame._accent)),
                     ],
                   ),
                 ),

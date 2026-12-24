@@ -1,183 +1,49 @@
-# Dünya Kaşifi - Eğitici Macera Oyunu
+# Dünya Kaşifi
 
-Dünya Kaşifi, çocuklar için tasarlanmış eğitici ve eğlenceli bir mobil macera oyunudur. Bu oyun, çocukların dünyayı keşfetmelerini, yeni şeyler öğrenmelerini ve doğayı koruma bilincini geliştirmelerini sağlar.
+6-10 yaş arası çocuklar için eğitici keşif oyunu. Çocuk bir karakter ve araç seçer, haritada Türkiye'den ve dünyadan 24 durağı gezer, oynadıkça pasaportuna damga toplar.
 
-## Video Link
+- Reklam, uygulama içi satın alma, hesap ve veri toplama yoktur.
+- İnternetsiz çalışır ve cihazdan hiçbir izin istemez.
+- Dış bağlantılar yalnızca ebeveyn bölümündedir ve bir ebeveyn sorusuyla korunur.
 
-> https://youtu.be/0C4aFW_aM7U
+[Tanıtım videosu (ilk sürüm)](https://youtu.be/0C4aFW_aM7U) · [Tanıtım sitesi](https://dunya-kasifi.github.io/dunya-kasifi-web/#anasayfa)
 
-## Tanııtım Sitesi
+## Oyunda neler var?
 
-> https://dunya-kasifi.github.io/dunya-kasifi-web/#anasayfa
+- **24 durak:** 10'u Türkiye'den, 14'ü dünyadan. Her durakta görülecek yerler, kültür kartları, ilginç bilgiler ve sesli okunan kelimeler var.
+- **7 oyun:** bilgi yarışması, hafıza kartları, gökyüzü matematiği, bayrak eşleştirme, hava durumu, bulut boyama ve kelime ustası. Zorluk yolculuk ilerledikçe artar, yanlış cevap oyunu bitirmez.
+- **Pasaport:** damgalar, yıldızlar, rozetler ve yolculuk sertifikası.
 
-## 🎮 Oyun Özellikleri
+## Geliştirme
 
-### 🌍 Keşif ve Öğrenme
+Flutter 3.50 veya üzeri gerekir.
 
-- Dünyanın farklı bölgelerini keşfetme
-- Kültürler ve doğal güzellikler hakkında bilgi edinme
-- Eğitici görevler ve bulmacalar
-- İnteraktif öğrenme deneyimi
-
-### 🎨 Karakter Özelleştirme
-
-- Özelleştirilebilir kaşif karakteri
-- Farklı kıyafet ve ekipman seçenekleri
-- Kişiselleştirilmiş keşif aracı
-- Benzersiz sertifika ve rozetler
-
-### 🏆 Başarı Sistemi
-
-- Görev tamamlama rozetleri
-- Keşif sertifikaları
-- İlerleme takibi
-- Başarı istatistikleri
-
-### 🎯 Eğitici Hedefler
-
-- Coğrafya bilgisi geliştirme
-- Kültürel farkındalık
-- Çevre bilinci
-- Problem çözme becerileri
-
-### 🎨 UI/UX
-
-- Çocuk dostu arayüz
-- Renkli ve canlı tasarım
-- Animasyonlu geçişler
-- Kolay kullanım
-
-## 🛠️ Teknik Özellikler
-
-### 📱 Platform ve Versiyon Gereksinimleri
-
-- **Flutter SDK**: 3.19.0
-- **Dart SDK**: 3.3.0
-- **Minimum Android Sürümü**: Android 8.0 (API level 26)
-- **Minimum iOS Sürümü**: iOS 13.0
-- **Minimum Web Tarayıcı Desteği**: Chrome 88+, Firefox 87+, Safari 14+
-
-### 🔧 Teknoloji Yığını ve Kütüphaneler
-
-- **Flutter SDK**: 3.19.0
-- **GetX**: 4.6.6 (State management ve route yönetimi)
-- **Lottie**: 2.7.0 (Animasyonlar için)
-- **Flutter Animate**: 4.5.0 (Animasyon efektleri)
-- **Confetti**: 0.7.0 (Konfeti efektleri)
-- **Shared Preferences**: 2.2.2 (Yerel veri depolama)
-- **Google Fonts**: 6.1.0 (Özel yazı tipleri)
-- **Get Storage**: 2.1.1 (Hızlı veri depolama)
-- **Flutter Launcher Icons**: 0.13.1 (Uygulama ikonları)
-
-### 🛠️ Geliştirme Araçları
-
-- **Android Studio**: 2023.1.1 veya üzeri
-- **Xcode**: 15.0 veya üzeri
-- **VS Code**: 1.85.0 veya üzeri
-- **Git**: 2.40.0 veya üzeri
-
-## 🚀 Kurulum
-
-### Gereksinimler
-
-- Flutter SDK 3.19.0
-- Dart SDK 3.3.0
-- Android Studio 2023.1.1+ / Xcode 15.0+
-- Git 2.40.0+
-
-### Kurulum Adımları
-
-1. Projeyi klonlayın:
-
-   ```bash
-   git clone https://github.com/yourusername/dunya-kasifi.git
-   ```
-
-2. Bağımlılıkları yükleyin:
-
-   ```bash
-   cd dunya-kasifi
-   flutter pub get
-   ```
-
-3. Uygulamayı çalıştırın:
-   ```bash
-   flutter run
-   ```
-
-## 📁 Proje Yapısı
-
-```
-lib/
-├── core/
-│   ├── constants/
-│   ├── theme/
-│   └── utils/
-├── features/
-│   ├── onboarding/
-│   │   ├── presentation/
-│   │   │   ├── controllers/
-│   │   │   ├── pages/
-│   │   │   └── screens/
-│   │   └── domain/
-│   ├── game/
-│   │   ├── presentation/
-│   │   └── domain/
-│   └── profile/
-│       ├── presentation/
-│       └── domain/
-└── main.dart
+```bash
+flutter pub get
+flutter run
+flutter test
 ```
 
-## 🎨 Tasarım Prensipleri
+| Klasör | İçerik |
+| --- | --- |
+| `lib/core/data` | Durakların içeriği (`stops_turkiye.dart`, `stops_dunya.dart`) ve kelime oyununun kelimeleri |
+| `lib/core/services` | İlerleme kaydı, ses ve sesli okuma |
+| `lib/features` | Tanışma, harita, durak, oyunlar, pasaport ve ayarlar ekranları |
+| `tool/make_sounds.py` | Ses efektlerini üreten betik |
+| `store` | Mağaza metinleri ve görselleri |
 
-### Renk Paleti
+Yeni bir durak eklemek için içeriği ilgili dosyaya, görseli `assets/images/cities/<id>.jpeg` olarak ekleyin; `test/data/stops_test.dart` eksikleri gösterir.
 
-- Ana Renk: `#1A237E` (Koyu Mavi)
-- İkincil Renk: `#0D47A1` (Açık Mavi)
-- Arka Plan: `#FFFFFF` (Beyaz)
-- Vurgu Renkleri: `#4CAF50` (Yeşil), `#FF9800` (Turuncu)
+Yayın adımları: [docs/RELEASE.md](docs/RELEASE.md)
 
-### Tipografi
+## Lisans
 
-- Başlıklar: Poppins Bold
-- Metin: Roboto Regular
-- Özel Metinler: Comic Sans MS
+MIT, ayrıntılar [LICENSE](LICENSE) dosyasında. Harita verisi [Natural Earth](https://www.naturalearthdata.com/) (kamu malı).
 
-## 🤝 Katkıda Bulunma
+## Proje dokümanları
 
-1. Bu depoyu fork edin
-2. Yeni bir branch oluşturun (`git checkout -b feature/amazing-feature`)
-3. Değişikliklerinizi commit edin (`git commit -m 'Add some amazing feature'`)
-4. Branch'inizi push edin (`git push origin feature/amazing-feature`)
-5. Bir Pull Request oluşturun
+İlk sürümün proje dokümanları `documents` klasöründedir.
 
-## 📝 Lisans
+## Ekip
 
-Bu proje MIT lisansı altında lisanslanmıştır. Detaylar için [LICENSE](LICENSE) dosyasına bakın.
-
-## 📚 Proje Dokümanları
-
-Proje ile ilgili tüm dokümanlar `documents` klasörü altında bulunmaktadır. Dokümanları görüntülemek için ilgili klasöre gidip PDF formatındaki dosyaları açabilirsiniz.
-
-## 📞 İletişim
-
-### Mehmet Utku Meşe (Scrum Master)
-
-[Mehmet Utku Meşe](215542015@firat.edu.tr) ya da [Mehmet Utku Meşe](utkumese.dev@gmail.com)
-
-### İlayda Can
-
-[İlayda Can](215541001@firat.edu.tr)
-
-### Ceren Aydın
-
-[Ceren Aydın](215541023@firat.edu.tr)
-
-### Hilal Davas
-
-[Hilal Davas](215541029@firat.edu.tr)
-
-### Doğukan Yaşar
-
-[Doğukan Yaşar](215541027@firat.edu.tr)
+Mehmet Utku Meşe, İlayda Can, Ceren Aydın, Hilal Davas, Doğukan Yaşar

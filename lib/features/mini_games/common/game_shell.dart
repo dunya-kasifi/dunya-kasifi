@@ -287,14 +287,10 @@ class _IntroSheet extends StatelessWidget {
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
                   ),
                 ),
-                IconButton.filledTonal(
-                  tooltip: 'Sesli oku',
-                  iconSize: 26,
-                  constraints:
-                      const BoxConstraints(minWidth: 48, minHeight: 48),
-                  onPressed: () => speakText(instructions.join(' ')),
-                  icon: const Icon(Icons.volume_up_rounded),
-                ),
+                ReadAloudButton(
+                    tooltip: 'Sesli oku',
+                    text: instructions.join(' '),
+                    color: deep(accent)),
               ],
             ),
             const SizedBox(height: 8),

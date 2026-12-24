@@ -17,6 +17,49 @@ void stopSpeaking() {
   if (Get.isRegistered<SoundService>()) SoundService.to.stopSpeaking();
 }
 
+/// Türkçe sesli okuma düğmesi. Cihazda internetsiz çalışan bir Türkçe ses yoksa
+/// hiç görünmez; böylece çocuk ses çıkarmayan bir düğmeye dokunmaz.
+class ReadAloudButton extends StatefulWidget {
+  final String text;
+  final String tooltip;
+  final Color? color;
+
+  const ReadAloudButton({
+    super.key,
+    required this.text,
+    required this.tooltip,
+    this.color,
+  });
+
+  @override
+  State<ReadAloudButton> createState() => _ReadAloudButtonState();
+}
+
+class _ReadAloudButtonState extends State<ReadAloudButton> {
+  late final Future<bool> _available = Get.isRegistered<SoundService>()
+      ? SoundService.to.hasVoice('tr-TR')
+      : Future.value(false);
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<bool>(
+        future: _available,
+        builder: (context, snapshot) {
+          if (snapshot.data != true) return const SizedBox.shrink();
+          return Obx(() => SoundService.to.canSpeakNow
+              ? IconButton(
+                  tooltip: widget.tooltip,
+                  iconSize: 26,
+                  constraints:
+                      const BoxConstraints(minWidth: 48, minHeight: 48),
+                  color: widget.color,
+                  onPressed: () => speakText(widget.text),
+                  icon: const Icon(Icons.volume_up_rounded),
+                )
+              : const SizedBox.shrink());
+        },
+      );
+}
+
 /// Palet renginin, üzerinde beyaz yazı okunacak kadar koyu tonu.
 Color deep(Color color) => Color.lerp(color, Colors.black, 0.35)!;
 

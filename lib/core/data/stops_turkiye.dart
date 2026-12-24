@@ -26,7 +26,7 @@ const List<ExplorerStop> turkiyeStops = [
             'Yaklaşık 1500 yaşında, kocaman kubbeli bir yapı. Kubbesi gökyüzü gibi yüksek görünür.',
       ),
       CultureCard(
-        emoji: '🗼',
+        emoji: '🏰',
         title: 'Galata Kulesi',
         description:
             'Taştan yapılmış yuvarlak bir kule. Tepesinden bütün İstanbul görünür.',

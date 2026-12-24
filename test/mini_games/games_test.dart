@@ -12,6 +12,9 @@ import 'package:dunya_kasifi/features/mini_games/games/word_builder_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../helpers.dart';
 
 /// Kolay, orta ve zor düzeyden birer durak.
 final _stops = [allStops.first, allStops[12], allStops.last];
@@ -26,15 +29,16 @@ class _Launch {
 Future<_Launch> _open(
   WidgetTester tester,
   ExplorerStop stop,
-  GameType type,
-) async {
+  GameType type, {
+  SoundService? sound,
+}) async {
   tester.view.physicalSize = const Size(360, 640);
   tester.view.devicePixelRatio = 1;
   tester.platformDispatcher.textScaleFactorTestValue = 1.3;
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   addTearDown(Get.reset);
-  Get.put(SoundService());
+  Get.put(sound ?? SoundService());
 
   await tester.pumpWidget(
     GetMaterialApp(
@@ -142,6 +146,34 @@ Future<void> _paintCloud(WidgetTester tester) async {
 }
 
 void main() {
+  group('sesli okuma düğmesi', () {
+    Future<FakeSoundBackend> open(
+      WidgetTester tester, {
+      required Set<String> voices,
+    }) async {
+      SharedPreferences.setMockInitialValues({});
+      final backend = FakeSoundBackend()..voices = voices;
+      await _open(tester, allStops.first, GameType.quiz,
+          sound: await SoundService().init(backend: backend));
+      return backend;
+    }
+
+    testWidgets('cihazda Türkçe ses varsa okur', (tester) async {
+      final backend = await open(tester, voices: {'tr-TR'});
+      await _tap(tester, find.byTooltip('Sesli oku'));
+      expect(backend.spoken, hasLength(1));
+      await _tapText(tester, 'Başla!');
+      expect(find.byTooltip('Soruyu sesli oku'), findsOneWidget);
+    });
+
+    testWidgets('Türkçe ses yoksa görünmez', (tester) async {
+      await open(tester, voices: {});
+      expect(find.byTooltip('Sesli oku'), findsNothing);
+      await _tapText(tester, 'Başla!');
+      expect(find.byTooltip('Soruyu sesli oku'), findsNothing);
+    });
+  });
+
   for (final stop in _stops) {
     final level = difficultyFor(stop).name;
 
